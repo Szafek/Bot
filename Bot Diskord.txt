@@ -1,0 +1,44 @@
+import discord
+from discord.ext import commands
+import random
+
+# Ustawienia bota
+intents = discord.Intents.default()
+intents.guilds = True
+intents.members = True
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+# Lista ciekawostek o kabanosach
+kabanos_facts = [
+    "Kabanosy wywodzą się z Polski i są znane na całym świecie jako przekąska mięsna.",
+    "Słowo 'kabanos' pochodzi od słowa 'kaban' – tak kiedyś nazywano młodego wieprza tuczonego ziemniakami.",
+    "Kabanosy są bardzo suche i cienkie, dzięki czemu można je długo przechowywać bez lodówki.",
+    "Tradycyjnie kabanosy były wędzone na drewnie bukowym lub olchowym.",
+    "W 2011 roku kabanosy zostały wpisane na listę Chronionych Oznaczeń Geograficznych w Unii Europejskiej.",
+    "Kabanosy mają charakterystyczny, intensywny smak dzięki przyprawom i wędzeniu.",
+    "To jedna z najpopularniejszych przekąsek turystycznych w Polsce – idealne na piesze wędrówki!",
+]
+
+# Synchronizacja komend przy starcie
+@bot.event
+async def on_ready():
+    print(f"✅ Zalogowano jako {bot.user}")
+    try:
+        synced = await bot.tree.sync()
+        print(f"🔗 Zsynchronizowano {len(synced)} komend.")
+    except Exception as e:
+        print(f"❌ Błąd synchronizacji komend: {e}")
+
+# Komenda /hello
+@bot.tree.command(name="hello", description="Bot przywita się z tobą")
+async def hello(interaction: discord.Interaction):
+    await interaction.response.send_message(f"Hej {interaction.user.mention}! 👋")
+
+# Komenda /kabanos - wysyła ciekawostkę o kabanosie
+@bot.tree.command(name="kabanos", description="Dowiedz się ciekawostki o kabanosie!")
+async def kabanos(interaction: discord.Interaction):
+    fact = random.choice(kabanos_facts)
+    await interaction.response.send_message(f"🥓 Ciekawostka o kabanosie:\n**{fact}**")
+
+# Uruchomienie bota (<<< tu wklej NOWY token, nie ten co podałeś wcześniej!)
+bot.run("Twój_Token")
